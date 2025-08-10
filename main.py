@@ -157,10 +157,16 @@ if __name__ == '__main__':
         print(f'allowFeed: {post.allowFeed}')
         print(f'parent: {post.parent}')
         print('-' * 20)
-        title = post.title.replace('/', '-')
-        dt_with_local_tz = datetime.datetime.fromtimestamp(post.created, tz=datetime.timezone.utc).astimezone()
-        iso_format_str = dt_with_local_tz.isoformat()
-        with open(f'posts/{post.cid}-{title}.toml', 'w') as f:
-            f.write(f'''+++\ndate = '{iso_format_str}'\ntitle = '{title}'\n+++\n{post.text}''')
+        title_ = post.title.replace('/', '-')
+        date_ = datetime.datetime.fromtimestamp(post.created, tz=datetime.timezone.utc).astimezone().isoformat()
+        lastmod_ = datetime.datetime.fromtimestamp(post.modified, tz=datetime.timezone.utc).astimezone().isoformat()
+        with open(f'posts/{post.cid}-{title_}.md', 'w') as f:
+            f.write(
+                f'''+++\n'''
+                f'''date = '{date_}'\n'''
+                f'''lastmod = '{lastmod_}'\n'''
+                f'''title = '{title_}'\n'''
+                '''+++\n'''
+                f'''{post.text}''')
 
     print(f"\n文章类型内容数量: {len(posts)}")
